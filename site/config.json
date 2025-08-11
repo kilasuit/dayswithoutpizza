@@ -1,0 +1,14 @@
+{
+  "pizzaHistory": [
+    {
+      "dateTime": "2025-08-10T18:30:00Z",
+      "place": "Luigi's",
+      "what": "Pepperoni"
+    },
+    {
+      "dateTime": "2025-07-15T20:00:00Z",
+      "place": "Domino's",
+      "what": "Veggie Supreme"
+    }
+  ]
+}

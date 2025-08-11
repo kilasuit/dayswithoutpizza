@@ -1,0 +1,15 @@
+{
+  "name": "Pizza Event Bot",
+  "description": "Automate pizza event submissions to dayswithoutpizza",
+  "url": "https://your-app-url.example.com",
+  "hook_attributes": {
+    "url": "https://your-app-url.example.com/webhook"
+  },
+  "redirect_url": "https://your-app-url.example.com/login/oauth",
+  "public": false,
+  "default_events": ["workflow_dispatch"],
+  "default_permissions": {
+    "contents": "write",
+    "workflows": "write"
+  }
+}

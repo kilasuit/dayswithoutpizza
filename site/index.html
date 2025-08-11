@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Without Pizza</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 10vh; }
+        .counter { font-size: 2em; margin-top: 1em; }
+        .history { margin-top: 2em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: left; }
+        .history h2 { text-align: center; }
+        .pizza-event { margin-bottom: 1em; padding: 0.5em; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <h1>🍕 Days Without Pizza 🍕</h1>
+    <div id="counter" class="counter">Loading...</div>
+    <div class="history">
+        <h2>Pizza History</h2>
+        <div id="history-list">Loading...</div>
+    </div>
+    <script>
+        fetch('config.json')
+            .then(response => response.json())
+            .then(data => {
+                const history = data.pizzaHistory || [];
+                if (history.length === 0) {
+                    document.getElementById('counter').textContent = 'No pizza events recorded!';
+                    document.getElementById('history-list').textContent = '';
+                    return;
+                }
+                // Sort by dateTime descending
+                history.sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime));
+                const lastEvent = history[0];
+                const lastPizzaDate = new Date(lastEvent.dateTime);
+                const now = new Date();
+                const diffTime = Math.abs(now - lastPizzaDate);
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('counter').innerHTML = `${diffDays} day(s) since last pizza!<br><span style='font-size:1.2em;'>Last pizza: <strong>${lastEvent.what}</strong> from <strong>${lastEvent.place}</strong></span>`;
+                // Show history
+                document.getElementById('history-list').innerHTML = history.map(e =>
+                    `<div class="pizza-event"><strong>${new Date(e.dateTime).toLocaleString()}</strong><br>From: <em>${e.place}</em><br>What: <em>${e.what}</em></div>`
+                ).join('');
+            })
+            .catch(() => {
+                document.getElementById('counter').textContent = 'Could not load pizza data.';
+                document.getElementById('history-list').textContent = '';
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Update Pizza Date
+
+on:
+  workflow_dispatch:
+    inputs:
+      dateTime:
+        description: 'Date and time of pizza (ISO, leave blank for now)'
+        required: false
+        default: ''
+      place:
+        description: 'Where was the pizza from?'
+        required: true
+      what:
+        description: 'What kind of pizza?'
+        required: true
+
+jobs:
+  update-pizza-date:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Update pizza history
+        shell: pwsh
+        run: |
+          $dateTime = if ('${{ github.event.inputs.dateTime }}' -ne '') { '${{ github.event.inputs.dateTime }}' } else { (Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ') }
+          $place = '${{ github.event.inputs.place }}'
+          $what = '${{ github.event.inputs.what }}'
+          ./site/update-pizza-date.ps1 -DateTime $dateTime -Place $place -What $what
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/config.json
+          git commit -m "Add pizza event: $place - $what on $dateTime [skip ci]" || echo "No changes to commit."
+          git push
+        shell: pwsh

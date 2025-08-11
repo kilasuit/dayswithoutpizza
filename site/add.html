@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pizza Event</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 10vh; }
+        form { display: inline-block; text-align: left; margin-top: 2em; }
+        label { display: block; margin-top: 1em; }
+        input, textarea { width: 100%; padding: 0.5em; }
+        .output { margin-top: 2em; font-family: monospace; background: #f9f9f9; padding: 1em; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Add a Pizza Event</h1>
+    <form id="pizzaForm">
+        <label>Date & Time:
+            <input type="datetime-local" id="dateTime" required>
+        </label>
+        <label>Place:
+            <input type="text" id="place" required>
+        </label>
+        <label>What:
+            <input type="text" id="what" required>
+        </label>
+        <button type="submit">Generate JSON</button>
+    </form>
+    <div class="output" id="output"></div>
+    <script>
+        document.getElementById('pizzaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dateTime = new Date(document.getElementById('dateTime').value).toISOString();
+            const place = document.getElementById('place').value;
+            const what = document.getElementById('what').value;
+            const json = JSON.stringify({ dateTime, place, what }, null, 2);
+            document.getElementById('output').textContent = json + '\n\nCopy and paste this into your config.json pizzaHistory array!';
+        });
+    </script>
+    <p style="margin-top:2em;"><a href="index.html">Back to main page</a></p>
+</body>
+</html>

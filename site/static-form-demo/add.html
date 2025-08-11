@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Pizza Event (Static Demo)</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 10vh; }
+        form { display: inline-block; text-align: left; margin-top: 2em; }
+        label { display: block; margin-top: 1em; }
+        input, textarea { width: 100%; padding: 0.5em; }
+        .output { margin-top: 2em; font-family: monospace; background: #f9f9f9; padding: 1em; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Add a Pizza Event (Static Demo)</h1>
+    <form id="pizzaForm">
+        <label>Date & Time:
+            <input type="datetime-local" id="dateTime" required>
+            <span id="tzInfo" style="font-size:0.9em; color:#555;"></span>
+        </label>
+        <label>Place:
+            <input type="text" id="place" required>
+        </label>
+        <label>What:
+            <input type="text" id="what" required>
+        </label>
+        <button type="submit">Generate JSON</button>
+    </form>
+    <div class="output" id="output"></div>
+    <script>
+        // Set default value for dateTime to now in local time and show timezone
+        window.onload = function() {
+            const now = new Date();
+            const tzOffsetMin = now.getTimezoneOffset();
+            const tzOffsetHr = Math.floor(Math.abs(tzOffsetMin) / 60);
+            const tzOffsetRem = Math.abs(tzOffsetMin) % 60;
+            const sign = tzOffsetMin <= 0 ? '+' : '-';
+            const tzString = `UTC${sign}${tzOffsetHr.toString().padStart(2, '0')}:${tzOffsetRem.toString().padStart(2, '0')}`;
+            document.getElementById('tzInfo').textContent = ` (Your local time, ${tzString})`;
+            const tzOffset = tzOffsetMin * 60000;
+            const localISOTime = new Date(now - tzOffset).toISOString().slice(0,16);
+            document.getElementById('dateTime').value = localISOTime;
+        };
+        document.getElementById('pizzaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dateTime = new Date(document.getElementById('dateTime').value).toISOString();
+            const place = document.getElementById('place').value;
+            const what = document.getElementById('what').value;
+            const json = JSON.stringify({ dateTime, place, what }, null, 2);
+            document.getElementById('output').textContent = json + '\n\nCopy and paste this into your config.json pizzaHistory array!';
+        });
+    </script>
+</body>
+</html>
